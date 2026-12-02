@@ -1,0 +1,69 @@
+#!/usr/bin/env eCLIP_pairedend
+
+### eCLIP_pairedend ###
+### wf_get_peaks_scatter.cwl ###
+
+dataset: "TIA_293T"
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab3/bay001/annotations/hg19/star_2_4_0i_gencode19_sjdb/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/homo_sapiens_repbase_v2
+
+species: hg19
+
+chrom_sizes:
+  class: File
+  path: /projects/ps-yeolab3/bay001/annotations/hg19/hg19.chrom.sizes
+
+barcodesfasta:
+  class: File
+  path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/yeolabbarcodes_20170101.fasta
+
+### MAKE SURE THIS IS SET TO THE PROPER LENGTH (10 for new expts, 5 for older ones) ###
+randomer_length: "10"
+
+samples:
+  -
+    - ip_read:
+      name: rep1_clip
+      barcodeids: [A01, B06]
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-rep1-rep2/TIA1-US-rep1-rep2_S8_L001_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-rep1-rep2/TIA1-US-rep1-rep2_S8_L001_R2_001.fastq.gz
+
+    - input_read:
+      name: rep1_input
+      barcodeids: [NIL, NIL]
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-input/TIA1-US-input_S7_L001_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-input/TIA1-US-input_S7_L001_R2_001.fastq.gz
+  - 
+    - ip_read:
+      name: rep2_clip
+      barcodeids: [C01, D8f]
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-rep1-rep2/TIA1-US-rep1-rep2_S8_L001_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-rep1-rep2/TIA1-US-rep1-rep2_S8_L001_R2_001.fastq.gz
+    - input_read:
+      name: rep2_input
+      barcodeids: [NIL, NIL]
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-input/TIA1-US-input_S7_L001_R1_001.fastq.gz
+      read2:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20150702_Sebastian_CLIPs/TIA1-US-input/TIA1-US-input_S7_L001_R2_001.fastq.gz
+

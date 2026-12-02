@@ -1,0 +1,110 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/chrNameLength.txt
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.2/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.2/examples/inputs/adapters.fasta
+
+reads:
+  - name: ABCE1_0
+    read1:
+      class: File
+      path: fastqs/ABCE1-0_S1_L001_R1_001.fastq.gz
+  - name: ABCE1_50
+    read1:
+      class: File
+      path: fastqs/ABCE1-50_S8_L001_R1_001.fastq.gz
+  - name: ABCE1_1000
+    read1:
+      class: File
+      path: fastqs/ABCE1-1000_S15_L002_R1_001.fastq.gz
+  - name: ApoControl_0
+    read1:
+      class: File
+      path: fastqs/ApoControl-0_S7_L001_R1_001.fastq.gz
+  - name: ApoControl_50
+    read1:
+      class: File
+      path: fastqs/ApoControl-50_S14_L002_R1_001.fastq.gz
+  - name: ApoControl_1000
+    read1:
+      class: File
+      path: fastqs/ApoControl-1000_S21_L002_R1_001.fastq.gz
+  - name: ETF1_0
+    read1:
+      class: File
+      path: fastqs/ETF1-0_S2_L001_R1_001.fastq.gz
+  - name: ETF1_50
+    read1:
+      class: File
+      path: fastqs/ETF1-50_S9_L001_R1_001.fastq.gz
+  - name: ETF1_1000
+    read1:
+      class: File
+      path: fastqs/ETF1-1000_S16_L002_R1_001.fastq.gz
+  - name: GSTP1_0
+    read1:
+      class: File
+      path: fastqs/GSTP1-0_S3_L001_R1_001.fastq.gz
+  - name: GSTP1_50
+    read1:
+      class: File
+      path: fastqs/GSTP1-50_S10_L001_R1_001.fastq.gz
+  - name: GSTP1_1000
+    read1:
+      class: File
+      path: fastqs/GSTP1-1000_S17_L002_R1_001.fastq.gz
+  - name: RBFOX2_0
+    read1:
+      class: File
+      path: fastqs/RBFOX2-0_S6_L001_R1_001.fastq.gz
+  - name: RBFOX2_50
+    read1:
+      class: File
+      path: fastqs/RBFOX2-50_S13_L002_R1_001.fastq.gz
+  - name: RBFOX2_1000
+    read1:
+      class: File
+      path: fastqs/RBFOX2-1000_S20_L002_R1_001.fastq.gz
+  - name: RPS2_0
+    read1:
+      class: File
+      path: fastqs/RPS2-0_S4_L001_R1_001.fastq.gz
+  - name: RPS2_50
+    read1:
+      class: File
+      path: fastqs/RPS2-50_S11_L001_R1_001.fastq.gz
+  - name: RPS2_1000
+    read1:
+      class: File
+      path: fastqs/RPS2-1000_S18_L002_R1_001.fastq.gz
+  - name: RPS3_0
+    read1:
+      class: File
+      path: fastqs/RPS3-0_S5_L001_R1_001.fastq.gz
+  - name: RPS3_50
+    read1:
+      class: File
+      path: fastqs/RPS3-50_S12_L001_R1_001.fastq.gz
+  - name: RPS3_1000
+    read1:
+      class: File
+      path: fastqs/RPS3-1000_S19_L002_R1_001.fastq.gz
+
+direction: r

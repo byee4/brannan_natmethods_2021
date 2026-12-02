@@ -1,0 +1,96 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19.chrom.sizes
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19_star_sjdb
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/adapters.fasta
+
+reads:
+  - name: APOBEC_only_0
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/APOBEC_only_0_merged_R1.fastq.gz
+  - name: APOBEC_only_1000
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/APOBEC_only_1000_merged_R1.fastq.gz
+  - name: APOBEC_only_50
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/APOBEC_only_50_merged_R1.fastq.gz
+  - name: RBFOX_0_48hr
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/RBFOX_0_48hr_merged_R1.fastq.gz
+  - name: RBFOX_0_72hr
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/RBFOX_0_72hr_merged_R1.fastq.gz
+  - name: RBFOX_1000_48hr
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/RBFOX_1000_48hr_merged_R1.fastq.gz
+  - name: RBFOX_1000_72hr
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/RBFOX_1000_72hr_merged_R1.fastq.gz
+  - name: RBFOX_50_48hr
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/RBFOX_50_48hr_merged_R1.fastq.gz
+  - name: RBFOX_50_72hr
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/RBFOX_50_72hr_merged_R1.fastq.gz
+  - name: SLBP_0_72hr_A
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_0_72hr_A_merged_R1.fastq.gz
+  - name: SLBP_0_72hr_B
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_0_72hr_B_merged_R1.fastq.gz
+  - name: SLBP_0_72hr_C
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_0_72hr_C_merged_R1.fastq.gz
+  - name: SLBP_1000_48hr_A
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_1000_48hr_A_merged_R1.fastq.gz
+  - name: SLBP_1000_48hr_B
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_1000_48hr_B_merged_R1.fastq.gz
+  - name: SLBP_1000_48hr_C
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_1000_48hr_C_merged_R1.fastq.gz
+  - name: SLBP_1000_72hr_A
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_1000_72hr_A_merged_R1.fastq.gz
+  - name: SLBP_1000_72hr_B
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_1000_72hr_B_merged_R1.fastq.gz
+  - name: SLBP_1000_72hr_C
+    read1:
+      class: File
+      path: /home/bay001/projects/ryan_editing_20190314/final_analysis/01_SAILOR_lenti_dox_bulk_rnaseq/inputs/SLBP_1000_72hr_C_merged_R1.fastq.gz

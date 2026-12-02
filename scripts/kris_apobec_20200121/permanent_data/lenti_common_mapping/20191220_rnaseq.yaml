@@ -1,0 +1,98 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/chrNameLength.txt
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/adapters.fasta
+
+reads:
+  - name: APOBEC_only_0
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/APOBEC_only_0_72hr_S32_combined_R1_001.fastq.gz
+  - name: APOBEC_only_1000
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/APOBEC_only_1000_72hr_S34_combined_R1_001.fastq.gz
+  - name: APOBEC_only_50
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/APOBEC_only_50_72hr_S33_combined_R1_001.fastq.gz
+  - name: RBFOX_0_48hr
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/RBFOX_0_48hr_S17_combined_R1_001.fastq.gz
+  - name: RBFOX_0_72hr
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/RBFOX_0_72hr_S20_combined_R1_001.fastq.gz
+  - name: RBFOX_1000_48hr
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/RBFOX_1000_48hr_S19_combined_R1_001.fastq.gz
+  - name: RBFOX_1000_72hr
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/RBFOX_1000_72hr_S22_combined_R1_001.fastq.gz
+  - name: RBFOX_50_48hr
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/RBFOX_50_48hr_S18_combined_R1_001.fastq.gz
+  - name: RBFOX_50_72hr
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/RBFOX_50_72hr_S21_combined_R1_001.fastq.gz
+  - name: SLBP_0_72hr_A
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_0_72hr_A_S23_combined_R1_001.fastq.gz
+  - name: SLBP_0_72hr_B
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_0_72hr_B_S24_combined_R1_001.fastq.gz
+  - name: SLBP_0_72hr_C
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_0_72hr_C_S25_combined_R1_001.fastq.gz
+  - name: SLBP_1000_48hr_A
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_0_48hr_A_S29_combined_R1_001.fastq.gz
+  - name: SLBP_1000_48hr_B
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_0_48hr_B_S30_combined_R1_001.fastq.gz
+  - name: SLBP_1000_48hr_C
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_0_48hr_C_S31_combined_R1_001.fastq.gz
+  - name: SLBP_1000_72hr_A
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_1000_72hr_A_S26_combined_R1_001.fastq.gz
+  - name: SLBP_1000_72hr_B
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_1000_72hr_B_S27_combined_R1_001.fastq.gz
+  - name: SLBP_1000_72hr_C
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20191219_kris_apobec_rnaseq_combined/concat_fastqs/SLBP_1000_72hr_C_S28_combined_R1_001.fastq.gz
+
+direction: r

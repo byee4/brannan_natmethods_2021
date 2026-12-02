@@ -1,0 +1,75 @@
+#!/usr/bin/env rnaseq-0.0.4-se-sra-runner
+{
+    "repeatElementGenomeDir":{
+        "class":"Directory",
+        "path":"/projects/ps-yeolab4/software/rnaseq/0.0.4/examples/inputs/homo_sapiens_repbase_v2/"
+    },
+    "speciesGenomeDir":{
+        "class":"Directory",
+        "path":"/projects/ps-yeolab3/bay001/annotations/hg19/star_2_4_0i_gencode19_sjdb/"
+    },
+    "b_adapters":{
+        "class":"File",
+        "path":"/projects/ps-yeolab4/software/rnaseq/0.0.4/examples/inputs/adapters.fasta"
+    },
+    "speciesChromSizes":{
+        "class":"File",
+        "path":"/projects/ps-yeolab3/bay001/annotations/hg19/star_2_4_0i_gencode19_sjdb/chrNameLength.txt"
+    },
+    "organization":"NCBI",
+    "email":"geo-group@ncbi.nlm.nih.gov",
+    "experiment_nickname":"SRX3586138",
+    "experiment_summary":"GSM2942722- Lin28B_X3_Total_RNA_Human- Homo sapiens- RNA-Seq\n[ABSTRACT]- We report the mapping of LIN28B binding to RNA in HEK293A at various LIN28B expression levels using enhanced CLIP. We provide small RNA sequencing data regarding miRNA expression in HEK293A and those miRNAs bound by AGO2. We also profile the effect of LIN28B expression on transcriptome-wide ribosome occupancy in HEK293A via RNA-seq. Finally- we provide orthogonal regulatory data by profiling the effect of LIN28B expression on transcriptome-wide ribosome occupancy in NIH3T3 via RNA-seq. Overall design- Examination of LIN28B binding using enhanced CLIP via 2 biological replicates of RNA fragments derived from LIN28B immunoprecipitation and 2 control input replicates for 5 LIN28B expression conditions. X0 is lin28b knockout. X1 through X4 are increasing levels of lin28b expression (X1 - X2 - X3 - X4). X1 through X4 lie within the naturally occurring spectrum of lin28b expression from other cell types such as HepG2- NTera2 and iPSC. Examination of small RNAs expressed in HEK293A and those specifically bound by AGO2- in the presence or absence of LIN28B or transfected let-7a miRNA- single replicate. Examination of changes in transcriptome-wide ribosome occupancy in HEK293A via total RNA (2 replicates) and ribosome-bound RNA (2 replicates) for 5 different LIN28B expression conditions.  Experimental design for examining changes in transcriptome-wide ribosome occupancy in NIH3T3 were the same as for HEK293A.",
+    "library_layout":"SINGLE",
+    "library_source":"TRANSCRIPTOMIC",
+    "library_description":"cDNA",
+    "study_title":"A transcriptome-wide divergence in protein translation scales with LIN28B expression",
+    "study_abstract":"We report the mapping of LIN28B binding to RNA in HEK293A at various LIN28B expression levels using enhanced CLIP. We provide small RNA sequencing data regarding miRNA expression in HEK293A and those miRNAs bound by AGO2. We also profile the effect of LIN28B expression on transcriptome-wide ribosome occupancy in HEK293A via RNA-seq. Finally- we provide orthogonal regulatory data by profiling the effect of LIN28B expression on transcriptome-wide ribosome occupancy in NIH3T3 via RNA-seq. Overall design- Examination of LIN28B binding using enhanced CLIP via 2 biological replicates of RNA fragments derived from LIN28B immunoprecipitation and 2 control input replicates for 5 LIN28B expression conditions. X0 is lin28b knockout. X1 through X4 are increasing levels of lin28b expression (X1 - X2 - X3 - X4). X1 through X4 lie within the naturally occurring spectrum of lin28b expression from other cell types such as HepG2- NTera2 and iPSC. Examination of small RNAs expressed in HEK293A and those specifically bound by AGO2- in the presence or absence of LIN28B or transfected let-7a miRNA- single replicate. Examination of changes in transcriptome-wide ribosome occupancy in HEK293A via total RNA (2 replicates) and ribosome-bound RNA (2 replicates) for 5 different LIN28B expression conditions.  Experimental design for examining changes in transcriptome-wide ribosome occupancy in NIH3T3 were the same as for HEK293A.",
+    "database":[
+        {
+            "BioProject":"PRJNA430874"
+        },
+        {
+            "primary":"PRJNA430874"
+        },
+        {
+            "GEO":"GSE109423"
+        }
+    ],
+    "reference":[
+        {
+            "pubmed":"30527666"
+        }
+    ],
+    "organism":"Homo sapiens",
+    "samples":[
+        {
+            "library_nickname":"SRR6497064",
+            "library_prep":"",
+            "sample_id":"SRR6497064",
+            "original_assembly":"",
+            "instrument_model":"Illumina HiSeq 4000",
+            "characteristics":[
+                {
+                    "name":"source_name",
+                    "value":"Lin28B_X3_Total_RNA_Human"
+                },
+                {
+                    "name":"cell line",
+                    "value":"HEK293A"
+                }
+            ]
+        }
+    ],
+    "investigator":"bay001",
+    "contact_email":"user@example.com",
+    "processing_date":"2021-01-06-10-09-12",
+    "aggr_nickname":"SRX3586138-2021-01-06-10-09-12",
+    "module":"rnaseq",
+    "module_version":"0.0.4",
+    "module_script":"rnaseq-0.0.4-se-sra-runner",
+    "modality":"genomics",
+    "shared":false,
+    "user":"bay001",
+    "_id":"5ff5fcc8514237f4b8d51858"
+}

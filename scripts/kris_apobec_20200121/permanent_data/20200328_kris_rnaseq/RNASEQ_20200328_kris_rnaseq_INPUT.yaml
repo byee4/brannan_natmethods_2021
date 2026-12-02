@@ -1,0 +1,104 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19.chrom.sizes
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19_star_sjdb
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/adapters.fasta
+
+reads:
+  - name: SRSF1_13
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/SRSF1_13_S21_L002_R1_001.fastq.gz
+  - name: SRSF1_14
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/SRSF1_14_S22_L002_R1_001.fastq.gz
+  - name: SRSF1_15
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/SRSF1_15_S23_L002_R1_001.fastq.gz
+  - name: SRSF1_16
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/SRSF1_16_S24_L002_R1_001.fastq.gz
+  - name: TI_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_1_S1_L001_R1_001.fastq.gz
+  - name: TI_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_2_S2_L001_R1_001.fastq.gz
+  - name: TI_4
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_4_S3_L001_R1_001.fastq.gz
+  - name: TI_5
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_5_S4_L001_R1_001.fastq.gz
+  - name: TI_7
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_7_S5_L001_R1_001.fastq.gz
+  - name: TI_8
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_8_S6_L001_R1_001.fastq.gz
+  - name: TI_10
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_10_S7_L001_R1_001.fastq.gz
+  - name: TI_11
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_11_S8_L001_R1_001.fastq.gz
+  - name: TI_49
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_49_S9_L001_R1_001.fastq.gz
+  - name: TI_50
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_50_S10_L001_R1_001.fastq.gz
+  - name: TI_52
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_52_S11_L001_R1_001.fastq.gz
+  - name: TI_53
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_53_S12_L001_R1_001.fastq.gz
+  - name: TI_55
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_55_S13_L001_R1_001.fastq.gz
+  - name: TI_56
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_56_S14_L001_R1_001.fastq.gz
+  - name: TI_58
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_58_S15_L001_R1_001.fastq.gz
+  - name: TI_59
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200327_Jackie_invitro_apobec_kris_kevin/igm-storage2.ucsd.edu/200325_K00180_0958_BHGHJMBBXY_SR75_Combo/TI_59_S16_L001_R1_001.fastq.gz

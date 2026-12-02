@@ -1,0 +1,66 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/chrNameLength.txt
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/adapters.fasta
+
+reads:
+  - name: Apo_0_0_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample1_S23_merged.fastq.gz
+  - name: Apo_0_0_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample2_S24_merged.fastq.gz
+  - name: Apo_50_24_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample4_S25_merged.fastq.gz
+  - name: Apo_1000_24_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample5_S26_merged.fastq.gz
+  - name: Apo_50_48_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample7_S27_merged.fastq.gz
+  - name: Apo_50_48_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample8_S28_merged.fastq.gz
+  - name: Apo_50_72_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample11_S29_merged.fastq.gz
+  - name: Apo_50_72_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample12_S30_merged.fastq.gz
+  - name: Apo_1000_72_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample13_S31_merged.fastq.gz
+  - name: Apo_1000_72_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample14_S13_merged.fastq.gz
+      
+direction: r

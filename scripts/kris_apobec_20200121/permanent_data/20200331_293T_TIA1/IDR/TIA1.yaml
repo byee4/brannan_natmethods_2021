@@ -1,0 +1,31 @@
+#!/usr/bin/env eCLIP_merge_peaks
+
+### eCLIP_merge_peaks ###
+
+rep1_clip_bam_file:
+  class: File
+  path: /home/bay001/projects/kris_apobec_20200121/temporary_data/20200331_293T_TIA1/results/TIA_293T.rep1_clip.A01.r1.fq.genome-mappedSo.rmDupSo.merged.r2.bam
+
+rep1_input_bam_file:
+  class: File
+  path: /home/bay001/projects/kris_apobec_20200121/temporary_data/20200331_293T_TIA1/results/TIA_293T.rep1_input.NIL.r1.fq.genome-mappedSo.rmDupSo.r2.bam
+
+rep1_peaks_bed_file:
+  class: File
+  path: /home/bay001/projects/kris_apobec_20200121/temporary_data/20200331_293T_TIA1/results/TIA_293T.rep1_clip.A01.r1.fq.genome-mappedSo.rmDupSo.merged.r2.peakClusters.bed
+  
+  
+rep2_clip_bam_file:
+  class: File
+  path: /home/bay001/projects/kris_apobec_20200121/temporary_data/20200331_293T_TIA1/results/TIA_293T.rep2_clip.C01.r1.fq.genome-mappedSo.rmDupSo.merged.r2.bam
+  
+rep2_input_bam_file:
+  class: File
+  path: /home/bay001/projects/kris_apobec_20200121/temporary_data/20200331_293T_TIA1/results/TIA_293T.rep2_input.NIL.r1.fq.genome-mappedSo.rmDupSo.r2.bam
+  
+rep2_peaks_bed_file:
+  class: File
+  path: /home/bay001/projects/kris_apobec_20200121/temporary_data/20200331_293T_TIA1/results/TIA_293T.rep2_clip.C01.r1.fq.genome-mappedSo.rmDupSo.merged.r2.peakClusters.bed
+
+merged_peaks_bed: TIA1_reproducible_peaks.bed
+merged_peaks_custombed: TIA1_reproducible_peaks.custombed

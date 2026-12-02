@@ -1,0 +1,96 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19.chrom.sizes
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19_star_sjdb
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/adapters.fasta
+
+reads:
+  - name: Apobec-T_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Apobec-T_1_S28_L003_R1_001.fastq.gz
+  - name: Apobec-T_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Apobec-T_2_S29_L003_R1_001.fastq.gz
+  - name: Apobec_plusT_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Apobec_plusT_1_S30_L003_R1_001.fastq.gz
+  - name: Apobec_plusT_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Apobec_plusT_2_S31_L003_R1_001.fastq.gz
+  - name: RBFOX2-T_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RBFOX2-T_1_S32_L003_R1_001.fastq.gz
+  - name: RBFOX2-T_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RBFOX2-T_2_S33_L003_R1_001.fastq.gz
+  - name: RBFOX2_plusT_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RBFOX2_plusT_1_S34_L003_R1_001.fastq.gz
+  - name: RBFOX2_plusT_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RBFOX2_plusT_2_S35_L003_R1_001.fastq.gz
+  - name: RPS2-T_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RPS2-T_1_S36_L003_R1_001.fastq.gz
+  - name: RPS2-T_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RPS2-T_2_S37_L003_R1_001.fastq.gz
+  - name: RPS2_plusT_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RPS2_plusT_1_S38_L003_R1_001.fastq.gz
+  - name: RPS2_plusT_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/RPS2_plusT_2_S39_L003_R1_001.fastq.gz
+  - name: Tia1_0ng_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Tia1_0ng_1_S40_L003_R1_001.fastq.gz
+  - name: Tia1_0ng_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Tia1_0ng_2_S41_L003_R1_001.fastq.gz
+  - name: Tia1_1000ng_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Tia1_1000ng_1_S14_L001_R1_001.fastq.gz
+  - name: Tia1_1000ng_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Tia1_1000ng_2_S27_L002_R1_001.fastq.gz
+  - name: Tia1_50ng_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Tia1_50ng_1_S42_L003_R1_001.fastq.gz
+  - name: Tia1_50ng_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/Tia1_50ng_2_S13_L001_R1_001.fastq.gz

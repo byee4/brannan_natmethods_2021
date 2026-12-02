@@ -1,0 +1,130 @@
+#!/usr/bin/env eCLIP_full_IDR_pipeline_2inputs_scatter
+
+species: hg19
+samples:
+  - 
+    - name: PAPO1
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PAPO_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NAPO_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PAPO_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: PAPO2
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PAPO_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NAPO_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PAPO_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+  - 
+    - name: PRBF_1
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PRBF_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NRBF_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PRBF_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: PRBF_2
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PRBF_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NRBF_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PRBF_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+  - 
+    - name: PRPS2_1
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PRPS2_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NRPS2_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PRPS2_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: PRPS2_2
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PRPS2_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NRPS2_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PRPS2_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+  - 
+    - name: PRPS3_1
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PRPS3_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NRPS3_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PRPS3_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: PRPS3_2
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PRPS3_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NRPS3_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PRPS3_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+  - 
+    - name: PSLBP_1
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PSLBP_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NSLBP_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PSLBP_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: PSLBP_2
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PSLBP_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NSLBP_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PSLBP_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+  - 
+    - name: PTIA_1
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PTIA_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NTIA_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PTIA_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: PTIA_2
+      ip_bam: 
+        class: File
+        path: inputs/STAMP.PTIA_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: inputs/STAMP.NTIA_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: inputs/STAMP.PTIA_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed

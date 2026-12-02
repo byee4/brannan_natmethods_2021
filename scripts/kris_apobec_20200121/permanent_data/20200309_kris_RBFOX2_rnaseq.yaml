@@ -1,0 +1,80 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19.chrom.sizes
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/hg19_star_sjdb
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/adapters.fasta
+
+reads:
+  - name: RBFOX2_0_0_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample15_S14_merged.fastq.gz
+  - name: RBFOX2_0_0_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample16_S32_merged.fastq.gz
+  - name: RBFOX2_50_24_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample17_S15_merged.fastq.gz
+  - name: RBFOX2_50_24_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample18_S16_merged.fastq.gz
+  - name: RBFOX2_1000_24_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample19_S17_merged.fastq.gz
+  - name: RBFOX2_1000_24_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample20_S18_merged.fastq.gz
+  - name: RBFOX2_50_48_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample21_S33_merged.fastq.gz
+  - name: RBFOX2_50_48_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample22_S34_merged.fastq.gz
+  - name: RBFOX2_1000_48_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample23_S35_merged.fastq.gz
+  - name: RBFOX2_1000_48_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample24_S36_merged.fastq.gz
+  - name: RBFOX2_50_72_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample25_S19_merged.fastq.gz
+  - name: RBFOX2_50_72_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample26_S20_merged.fastq.gz
+  - name: RBFOX2_1000_72_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample27_S37_merged.fastq.gz
+  - name: RBFOX2_1000_72_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample28_S21_merged.fastq.gz

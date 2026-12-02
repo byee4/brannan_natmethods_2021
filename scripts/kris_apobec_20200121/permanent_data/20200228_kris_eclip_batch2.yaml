@@ -1,0 +1,134 @@
+#!/usr/bin/env eCLIP_singleend
+
+### eCLIP_singleend ###
+### wf_get_peaks_scatter_se.cwl ###
+
+dataset: STAMP
+
+species: hg19
+
+chrom_sizes:
+  class: File
+  path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/hg19.chrom.sizes
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/hg19_star_sjdb
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/homo_sapiens_repbase_v2
+
+samples:
+  - 
+    - ip_read:
+      name: PRPS3_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/PRPS3_1_S25_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+
+    - input_read:
+      name: NRPS3_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/NRPS3_1_S19_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+  - 
+    - ip_read:
+      name: PRPS3_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/PRPS3_2_S26_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+
+    - input_read:
+      name: NRPS3_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/NRPS3_2_S20_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+  - 
+    - ip_read:
+      name: PSLBP_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/PSLBP_1_S21_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+
+    - input_read:
+      name: NSLBP_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/NSLBP_1_S15_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+  - 
+    - ip_read:
+      name: PSLBP_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/PSLBP_2_S22_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+
+    - input_read:
+      name: NSLBP_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/NSLBP_2_S16_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA2_adapters.fasta
+  - 
+    - ip_read:
+      name: PTIA_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/PTIA_1_S7_L001_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA3_adapters.fasta
+
+    - input_read:
+      name: NTIA_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/NTIA_1_S1_L001_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA3_adapters.fasta
+  - 
+    - ip_read:
+      name: PTIA_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/PTIA_2_S8_L001_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA3_adapters.fasta
+
+    - input_read:
+      name: NTIA_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20200228_encore_kris/igm-storage2.ucsd.edu/200226_K00180_0951_AHGHJFBBXY_SR75_Combo/NTIA_2_S2_L001_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.5.0/examples/inputs/InvRNA3_adapters.fasta
+blacklist_file:
+  class: File
+  path: /home/elvannostrand/data/ENCODE/integrated_paper/final_dataset_lists/eCLIP_blacklistregions.hg19.bed
+

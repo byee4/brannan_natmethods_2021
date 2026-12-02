@@ -1,0 +1,50 @@
+#!/usr/bin/env RNASEQ_singleend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: hg19
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/chrNameLength.txt
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab3/iachaim/10X/APOBEC/round2F_lenti_genome/genomes/refdata-cellranger-hg19_lenti_common-3.0.0/star/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.3/examples/inputs/adapters.fasta
+
+reads:
+  - name: RPS2_0_0_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample29_S38_merged.fastq.gz
+  - name: RPS2_0_0_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample30_S39_merged.fastq.gz
+  - name: RPS2_50_24_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample31_S40_merged.fastq.gz
+  - name: RPS2_50_24_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample32_S22_merged.fastq.gz
+  - name: RPS2_1000_72_1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample41_S41_merged.fastq.gz
+  - name: RPS2_1000_72_2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20200309_03_06_20_KrisRedo_SP/Fastqs_merged/Sample42_S42_merged.fastq.gz
+      
+direction: r

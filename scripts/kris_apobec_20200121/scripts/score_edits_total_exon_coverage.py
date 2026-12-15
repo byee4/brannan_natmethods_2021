@@ -81,8 +81,25 @@ def find(s, ch):
     return [i for i, ltr in enumerate(s) if ltr == ch]
 
 def get_c_positions_and_coverage_in_window(bedtool, rdd, genome_fa):
-    """
-    Given a bedtool (BedTool) of regions, return the positions (0-based) of C's (or G's on neg strand).
+    """Map strand-specific cytosine sites to absolute read density.
+
+    Parameters
+    ----------
+    bedtool : pybedtools.BedTool
+        One continuous, stranded genomic window with zero-based coordinates.
+    rdd : ReadDensity
+        Density reader exposing values(chrom, start, end, strand), with one
+        value per base of the window.
+    genome_fa : str
+        Reference FASTA used by bedtools sequence to extract the window in
+        genomic orientation; sequence matching ignores case.
+
+    Returns
+    -------
+    dict
+        Keys are ``chrom:position`` with zero-based genomic positions. Values
+        are absolute densities at C bases on + or G bases on the - strand.
+        Windows without the selected base produce an empty mapping.
     """
     d = {}
     pos = bedtool.to_dataframe().iloc[0]
@@ -127,9 +144,20 @@ def sum_all_c_coverage_in_window(bedtool, rdd, genome_fa):
 
 ## helper func
 def get_gene_positions_dict(db):
-    """
-    Returns the genic positions for each gene in a gencode annotation database.
-    ie. {"gene_id":{'chrom':chr1,'start':0,'end':100,'strand':"+"}}
+    """Read zero-based gene spans from a GENCODE-style feature database.
+
+    Parameters
+    ----------
+    db : gffutils.FeatureDB
+        Annotation database with gene features carrying a gene_id attribute.
+        Annotation starts are one-based and ends are inclusive.
+
+    Returns
+    -------
+    dict
+        Gene IDs mapped to chrom, start, end and strand. Starts are converted
+        to zero-based coordinates and ends retained for half-open BED spans;
+        non-gene features are ignored.
     """
     gene_positions = defaultdict()
     genes = db.features_of_type('gene')
@@ -157,9 +185,18 @@ def read_and_filter_editing_sites(sites_file, conf, v=False):
 ## pilot window func
 
 def create_chrom_sizes_dict(chrom_sizes):
-    """
-    Creates a chrom sizes dictionary. Useful for identifying 
-    chromosomal boundaries in which we cannot exceed.
+    """Read chromosome lengths used to bound genomic windows.
+
+    Parameters
+    ----------
+    chrom_sizes : str
+        Tab-separated file containing chromosome name and integer length on
+        each line. An empty file produces an empty mapping.
+
+    Returns
+    -------
+    dict
+        Chromosome names mapped to integer lengths, without changing names.
     """
     chrom_sizes_dict = {}
     with open(chrom_sizes, 'r') as f:
@@ -169,10 +206,23 @@ def create_chrom_sizes_dict(chrom_sizes):
     return chrom_sizes_dict
 
 def create_window_interval(center_site, flank, chrom_sizes_dict):
-    """
-    Given a position (center_site), and a flanking distance,
-    return a window interval.
-    window size will be flank + 1 + flank (ie. 2 + 1 + 2 = 5 if flank = 2)
+    """Build a symmetric single-site window within chromosome boundaries.
+
+    Parameters
+    ----------
+    center_site : pybedtools.Interval
+        Site whose zero-based start is the window center.
+    flank : int
+        Nonnegative bases to include on each side of the center base.
+    chrom_sizes_dict : dict
+        Chromosome names mapped to their lengths.
+
+    Returns
+    -------
+    pybedtools.Interval
+        Half-open interval of length ``2 * flank + 1`` away from boundaries,
+        clipped to zero and the chromosome length. Chromosome, name, score
+        and strand are retained from center_site.
     """
     window_start = center_site.start - flank
     window_start = 0 if window_start < 0 else window_start

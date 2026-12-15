@@ -173,20 +173,33 @@ def run_featurecounts(regions_file_for_random_subset_SAF, bam_file, output_dir):
 
         
 def filter_tpm(counts_file, rand_bed, bam_file, edited_genes, output_dir):
-    """
-    bam_file: used as a column name only. This function takes a counts file 
-    from featureCounts and performs TPM normalization. Uses the set of genes 
-    that were edited and finds the lower bound TPM required to call an edit. 
-    Then, filter genes that do not meet this requirement from our pool of 
-    random 3'UTR+CDS (rand_bed) and write to a file. 
-    
-    params: 
-    
-    counts_file: string
-    rand_bed: string
-    bam_file: string
-    edited_genes: set
-    output_dir: string
+    """Filter candidate background regions by the minimum edited-gene TPM.
+
+    Parameters
+    ----------
+    counts_file : str
+        featureCounts TSV with a leading comment, gene IDs as the first column,
+        five annotation columns, and sample count columns.
+    rand_bed : str
+        BED6 candidate regions, with gene IDs in the name column.
+    bam_file : str
+        Sample column name in the count table; no BAM file is opened.
+    edited_genes : set
+        Gene IDs present in the count table. Positive TPMs among these genes
+        define the minimum cutoff. This selector uses the pandas 1.x API.
+    output_dir : str
+        Existing directory receiving the expressed-region BED.
+
+    Returns
+    -------
+    str
+        Path to ``<rand_bed stem>.expressed.bed`` under output_dir. Regions
+        whose gene TPM is at least the cutoff are retained in input order.
+
+    Raises
+    ------
+    SystemExit
+        With status 1 if loading, normalizing or writing fails.
     """
     try:
         regions_file_for_random_subset_expressed = os.path.join(

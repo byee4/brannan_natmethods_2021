@@ -488,7 +488,22 @@ def randomize_peaks(bedtool, incl, g='hg19'):
     a correct 3'UTR/CDS (and removed downstream due to lack of coverage). 
     To try and correct for this, this function doubles the number of regions 
     so all things being equal, should return about the same number of regions 
-    with proper coverage for a more accurate background comparison. 
+    with proper coverage for a more accurate background comparison.
+
+    Parameters
+    ----------
+    bedtool : pybedtools.BedTool
+        Input peak intervals whose lengths are retained by bedtools shuffle.
+    incl : str
+        BED file restricting the shuffled intervals to allowed regions.
+    g : str
+        Genome assembly alias forwarded to the shuffler; defaults to hg19.
+
+    Returns
+    -------
+    pybedtools.BedTool
+        The sorted union of two independent shuffle results, retaining both
+        copies of each input peak. Shuffling and sorting require bedtools.
     """
     random1 = bedtool.shuffle(
         genome=g, 

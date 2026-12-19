@@ -1,0 +1,20 @@
+name: Offline count unit tests
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest coverage pandas numpy matplotlib seaborn pybedtools pybigwig gffutils biopython tqdm
+      - run: python -m coverage run --source=scripts/kris_apobec_20200121/scripts -m pytest -q tests
+      - run: python -m coverage report

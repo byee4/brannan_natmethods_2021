@@ -12,9 +12,17 @@ from tqdm import trange
 from collections import defaultdict
 
 def get_readcount(bam_file):
-    """
-    Parses a bam file idxstats to get the number of reads.
-    The BAM file MUST have an index.
+    """Count mapped and unmapped alignments from an indexed BAM.
+
+    Parameters
+    ----------
+    bam_file : str
+        Path to a BAM with its index available for ``pysam.idxstats``.
+
+    Returns
+    -------
+    int
+        Sum of mapped and unmapped record counts across all index rows.
     """
     num_reads = pysam.idxstats(
         bam_file
@@ -30,18 +38,29 @@ def get_readcount(bam_file):
 
 def split_bams_group(bam_file, output_file, barcodes, v=False):
     """
-    Basically reads through the whole 10X BAM file and looks for barcodes 
-    specified in the 'barcodes' parameter. If it finds a read belonging to that 
-    barcode, it will write to a new BAM file containing 
-    
-    params:
-    
-    bam_file: string
-        path to the possorted bam file (with MD tags! not relevant for this script but absolutely necessary for edit calls)
-    output_file: string
-        output bam file including (or excluding with -v) the barcodes.
-    barcodes: set
-        set of barcodes {"TGCGGGTGTGTTCCTC-1", "TGCGGGTGTGTTCCTG-1"...}
+    Write eligible alignments for selected cell barcodes to a new BAM.
+
+    Parameters
+    ----------
+    bam_file : str
+        Indexed input BAM. MD tags are retained for downstream edit calling.
+    output_file : str
+        Destination BAM; its header is copied from the input.
+    barcodes : set[str]
+        Cell barcodes to include, or exclude when ``v`` is true.
+    v : bool
+        Invert barcode membership. Unmapped and secondary alignments and
+        records lacking either CB or GX tags are excluded in both modes.
+
+    Returns
+    -------
+    int
+        Zero after writing and closing the output. Read order is preserved.
+
+    Raises
+    ------
+    SystemExit
+        With status 1 if reading or writing fails.
     """
     
     
@@ -78,15 +97,23 @@ def split_bams_group(bam_file, output_file, barcodes, v=False):
 
 def split_bams(bam_file, output_dir, barcodes):
     """
-    Basically reads through the whole 10X bam file and looks for barcodes 
-    specified in the 'barcodes' parameter. If it finds a read belonging to that 
-    barcode, it will append that read to the dictionary 'reads_dict'.
-    
-    The result will be a dictionary of something like:
-        {
-            'TGCGGGTGTGTTCCTC-1': [read1, read2, read3, ... readN],
-            'ACGGTTAAGTGGTTAA-1': [read1, read2, ...]
-        }
+    Group eligible alignments by requested cell barcode, in input order.
+
+    Parameters
+    ----------
+    bam_file : str
+        Indexed BAM containing CB and GX tags.
+    output_dir : str
+        Legacy argument retained for callers; no files are written here.
+    barcodes : set[str]
+        Cell barcodes to collect.
+
+    Returns
+    -------
+    collections.defaultdict
+        Lists of alignment records keyed by observed selected barcodes.
+        Unmapped, secondary and duplicate records, and records missing CB or
+        GX tags, are excluded. Unobserved barcodes have no stored entry.
     """
 
     reads_dict = defaultdict(list)
